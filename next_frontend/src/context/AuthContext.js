@@ -1,3 +1,5 @@
+"use client";
+
 import { createContext, useState, useEffect } from 'react';
 import api from '../api/axios';
 import { jwtDecode } from 'jwt-decode';
@@ -28,7 +30,7 @@ export const AuthProvider = ({ children }) => {
         setUser({ username: decoded.username, role: decoded.role, id: decoded.id });
     };
 
-    const register = async (username, password, role) => {
+    const registerUser = async (username, password, role) => {
         await api.post('/auth/register', { username, password, role });
     };
 
@@ -38,8 +40,8 @@ export const AuthProvider = ({ children }) => {
     };
 
     return (
-        <AuthContext.Provider value={{ user, login, register, logout, loading }}>
-            {!loading && children}
+        <AuthContext.Provider value={{ user, login, registerUser, logout, loading }}>
+            {!loading ? children : <div className="h-screen w-full flex items-center justify-center font-serif text-classic-muted italic">Loading...</div>}
         </AuthContext.Provider>
     );
 };

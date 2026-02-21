@@ -14,18 +14,18 @@ It features a robust REST API backend using Node.js, Express, and better-sqlite3
 - **API Documentation:** Integrated Swagger UI available at `/api-docs`.
 
 ### Frontend
-- **Modern UI:** Built with React, Vite, and TailwindCSS for a premium look.
+- **Modern UI:** Built with React, Next.js, and TailwindCSS for a premium look.
 - **Protected Routes:** Dashboard requires a valid JWT token to access.
 - **Interactive Dashboard:** Create, update, toggle status, and delete tasks instantly.
 - **Role Visibility:** UI adapts based on user role (Admin Dashboard vs User Dashboard).
 
 ## 🛠️ Tech Stack
 - **Backend:** Node.js, Express.js, better-sqlite3, jsonwebtoken, bcryptjs, swagger-ui-express
-- **Frontend:** React, Vite, TailwindCSS, React Router, Axios, Lucide React
+- **Frontend:** React, Next.js, TailwindCSS, Axios, Lucide React
 
 ## 📦 Project Structure
 - `/backend`: Contains the REST API, Database schema, Middleware, and Routes.
-- `/frontend`: Contains the React dashboard application.
+- `/next_frontend`: Contains the Next.js React frontend.
 
 ## ⚙️ How to Run Locally
 
@@ -38,10 +38,10 @@ It features a robust REST API backend using Node.js, Express, and better-sqlite3
 **API Documentation:** Open your browser to http://localhost:5000/api-docs
 
 ### 2. Frontend Setup
-1. CD into the frontend directory: `cd frontend`
+1. CD into the frontend directory: `cd next_frontend`
 2. Install dependencies: `npm install`
-3. Start the Vite dev server: `npm run dev`
-*The application will open on http://localhost:5173*
+3. Start the Next.js dev server: `npm run dev`
+*The application will open on http://localhost:3000*
 
 ## 📈 Scalability Note
 To scale this application for production traffic:

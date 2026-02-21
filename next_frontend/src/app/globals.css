@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --color-classic-bg: #FAFAF9;
+  --color-classic-surface: #FFFFFF;
+  --color-classic-border: #EAE6DF;
+  --color-classic-text: #2A2928;
+  --color-classic-muted: #8B8884;
+  --color-classic-accent: #18181B;
+
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+
+  --shadow-classic: 0 4px 20px -2px rgba(0, 0, 0, 0.03);
+  --shadow-classic-hover: 0 12px 30px -4px rgba(0, 0, 0, 0.06);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-classic-bg);
+    color: var(--color-classic-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-duration: 500ms;
+  }
+
+  ::selection {
+    background-color: var(--color-classic-text);
+    color: var(--color-classic-bg);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    color: var(--color-classic-accent);
+    letter-spacing: -0.05em;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.625rem 1.5rem;
+    border: 1px solid transparent;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-classic-bg);
+    background-color: var(--color-classic-accent);
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    transition: all 0.3s;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .btn-primary:hover {
+    background-color: #000000;
+  }
+
+  .btn-primary:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--color-classic-bg), 0 0 0 4px var(--color-classic-accent);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .input-field {
+    display: block;
+    width: 100%;
+    font-size: 0.875rem;
+    padding: 0.625rem 1rem;
+    border: 1px solid var(--color-classic-border);
+    border-radius: 0;
+    background-color: var(--color-classic-surface);
+    transition: all 0.3s;
+    outline: none;
+  }
+
+  @media (min-width: 640px) {
+    .input-field {
+      font-size: 1rem;
+    }
+  }
+
+  .input-field:focus {
+    box-shadow: 0 0 0 1px var(--color-classic-accent);
+    border-color: var(--color-classic-accent);
+  }
+
+  .card {
+    background-color: var(--color-classic-surface);
+    border: 1px solid var(--color-classic-border);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-classic);
+    transition: all 0.5s;
+  }
+
+  @media (min-width: 640px) {
+    .card {
+      padding: 2rem;
+    }
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow-classic-hover);
+  }
+
+  .link-hover {
+    position: relative;
+    display: inline-block;
+    color: var(--color-classic-accent);
+  }
+
+  .link-hover::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 1px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--color-classic-accent);
+    transform-origin: bottom right;
+    transition: transform 0.3s;
+  }
+
+  .link-hover:hover::after {
+    transform: scaleX(100%);
+    transform-origin: bottom left;
+  }
+}
